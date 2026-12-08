@@ -154,6 +154,25 @@
             color: var(--muted);
         }
 
+        #phraseEnd {
+            border-radius: 4px;
+            padding: 0 0.08em;
+        }
+
+        #phraseEnd.flash {
+            animation: phrase-flash 0.6s ease-out;
+        }
+
+        @keyframes phrase-flash {
+            from {
+                background-color: #ffd54f;
+            }
+
+            to {
+                background-color: transparent;
+            }
+        }
+
         .player {
             display: flex;
             flex-wrap: wrap;
@@ -354,6 +373,13 @@
             playback.timers.push(setTimeout(callback, delay))
         }
 
+        function flashPhraseEnd() {
+            const end = document.getElementById('phraseEnd')
+            end.classList.remove('flash')
+            void end.offsetWidth
+            end.classList.add('flash')
+        }
+
         function schedulePass(startTime) {
             const secondsPerBeat = 60 / getTempo()
             const { clicks, lengthInBeats } = playback.rhythm
@@ -364,7 +390,14 @@
                 }
             }
             const endTime = startTime + lengthInBeats * secondsPerBeat
-            addTimer(stopPlayback, endTime + 0.05)
+            addTimer(() => {
+                if (document.getElementById('loop').checked) {
+                    schedulePass(endTime)
+                    addTimer(flashPhraseEnd, endTime)
+                } else {
+                    addTimer(stopPlayback, endTime + 0.05)
+                }
+            }, endTime - 0.2)
         }
 
         function startPlayback() {
@@ -470,7 +503,12 @@
         }
 
         function setString(display) {
-            document.getElementById('generatedString').innerHTML = display
+            let rhythm = display.replace(/<br>$/, '')
+            if (rhythm.endsWith(barLine)) {
+                rhythm = rhythm.slice(0, -barLine.length)
+            }
+            // final bar line is a separate element so it can flash when playback loops
+            document.getElementById('generatedString').innerHTML = rhythm + '<span id="phraseEnd">\'</span>'
         }
 
         function setBeatString(option) {
@@ -525,6 +563,7 @@
             <button id="playButton" onClick="togglePlayback()">Play</button>
             <label>Tempo <input id="tempo" type="number" min="30" max="240" step="1" value="80"> BPM</label>
             <label><input id="metronome" type="checkbox" checked> Metronome tick</label>
+            <label><input id="loop" type="checkbox"> Loop</label>
         </section>
     </main>
 
