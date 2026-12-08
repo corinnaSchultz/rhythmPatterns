@@ -463,7 +463,7 @@
                     result += barLine
                     measures++
                     const restEvery = parseInt(shouldInsertRestMeasure())
-                    if (restEvery && measures % restEvery === 0 && i + 1 < numberOfBeats) {
+                    if (restEvery && measures % restEvery === 0 && i + 4 < numberOfBeats) {
                         if ((i + 1) % 16 === 0) {
                             result += '<br>'
                         }
