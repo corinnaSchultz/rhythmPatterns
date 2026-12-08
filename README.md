@@ -25,6 +25,8 @@ Below the notation, press __Play__ to hear the rhythm as clicks. Playback starts
 
   - __Metronome tick__: plays a lower tick on every beat underneath the rhythm clicks.
 
+  - __Swing__: plays eighth notes swung (long-short, like a triplet) instead of straight. Off-beat eighths, including those after an eighth rest, move to the last third of the beat. Written triplets are unchanged.
+
   - __Loop__: repeats the rhythm until you press __Stop__. The final bar line flashes each time it loops back.
 
 Generating a new rhythm stops playback.
