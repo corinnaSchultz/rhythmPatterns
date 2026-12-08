@@ -153,6 +153,97 @@
             font-size: 1rem;
             color: var(--muted);
         }
+
+        @media (max-width: 600px), (max-height: 500px) {
+            main {
+                padding: 0.5rem 0.5rem 1rem;
+            }
+
+            h1 {
+                margin: 0 0 0.4rem;
+                font-size: 1.1rem;
+            }
+
+            .panel {
+                padding: 0.5rem 0.75rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .controls {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.4rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .field {
+                gap: 0.15rem;
+            }
+
+            .hint {
+                display: none;
+            }
+
+            input[type="number"] {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 0.25rem 0.4rem;
+            }
+
+            fieldset.field {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0 0.5rem;
+            }
+
+            fieldset legend {
+                float: left;
+                margin-right: 0.25rem;
+            }
+
+            fieldset label {
+                margin-right: 0.5rem;
+            }
+
+            .options {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.4rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .options button {
+                align-items: center;
+                padding: 0.45rem 0.25rem;
+                font-size: 0.9rem;
+            }
+
+            .options button span {
+                display: none;
+            }
+
+            #generatedString {
+                min-height: 3rem;
+                font-size: clamp(36px, 11vw, 64px);
+                line-height: 1.5;
+            }
+        }
+
+        @media (max-height: 500px) {
+            .controls {
+                grid-template-columns: 9.5rem 9.5rem 1fr;
+            }
+
+            fieldset.field {
+                grid-column: auto;
+                align-self: end;
+            }
+
+            #generatedString {
+                font-size: clamp(28px, 9vh, 64px);
+            }
+        }
     </style>
     <script>
         const oneBeatNotes = ['n', 'q']
