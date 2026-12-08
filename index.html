@@ -503,6 +503,13 @@
         }
 
         function setString(display) {
+            stopPlayback()
+            const playButton = document.getElementById('playButton')
+            playButton.disabled = !display
+            if (!display) {
+                document.getElementById('generatedString').innerHTML = ''
+                return
+            }
             let rhythm = display.replace(/<br>$/, '')
             if (rhythm.endsWith(barLine)) {
                 rhythm = rhythm.slice(0, -barLine.length)
@@ -560,7 +567,7 @@
         <div id="generatedString" class="panel"></div>
 
         <section class="panel player">
-            <button id="playButton" onClick="togglePlayback()">Play</button>
+            <button id="playButton" onClick="togglePlayback()" disabled>Play</button>
             <label>Tempo <input id="tempo" type="number" min="30" max="240" step="1" value="80"> BPM</label>
             <label><input id="metronome" type="checkbox" checked> Metronome tick</label>
             <label><input id="loop" type="checkbox"> Loop</label>
