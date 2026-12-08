@@ -445,6 +445,7 @@
 
         function generateString(numberOfBeats, notesArray, tripletArray) {
             let result = ''
+            let measures = 0
             const probOfTriplet = getTripletProb()
             const includeTriplets = probOfTriplet && tripletArray && tripletArray.length
 
@@ -460,12 +461,14 @@
                 // if this beat is the end of a measure
                 if ((i + 1) % 4 === 0) {
                     result += barLine
-                    if (shouldInsertRestMeasure() === '1') {
+                    measures++
+                    const restEvery = parseInt(shouldInsertRestMeasure())
+                    if (restEvery && measures % restEvery === 0 && i + 1 < numberOfBeats) {
+                        if ((i + 1) % 16 === 0) {
+                            result += '<br>'
+                        }
                         result += restMeasure
                         i += 4
-                    } else if ((i+1) % 8 === 0 && shouldInsertRestMeasure() === '2') {
-                        result += restMeasure + restMeasure
-                        i += 8
                     }
                 }
 
