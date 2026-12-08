@@ -383,7 +383,12 @@
         function schedulePass(startTime) {
             const secondsPerBeat = 60 / getTempo()
             const { clicks, lengthInBeats } = playback.rhythm
-            clicks.forEach(beat => playClick(startTime + beat * secondsPerBeat))
+            const swing = document.getElementById('swing').checked
+            clicks.forEach(beat => {
+                // swing moves off-beat eighths to the last third of the beat
+                const swung = swing && beat % 1 === 0.5 ? beat + 1 / 6 : beat
+                playClick(startTime + swung * secondsPerBeat)
+            })
             if (document.getElementById('metronome').checked) {
                 for (let beat = 0; beat < lengthInBeats; beat++) {
                     playTick(startTime + beat * secondsPerBeat, beat % beatsPerMeasure === 0)
@@ -570,6 +575,7 @@
             <button id="playButton" onClick="togglePlayback()" disabled>Play</button>
             <label>Tempo <input id="tempo" type="number" min="30" max="240" step="1" value="80"> BPM</label>
             <label><input id="metronome" type="checkbox" checked> Metronome tick</label>
+            <label><input id="swing" type="checkbox"> Swing</label>
             <label><input id="loop" type="checkbox"> Loop</label>
         </section>
     </main>
