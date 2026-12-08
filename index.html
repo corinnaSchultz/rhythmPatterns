@@ -139,7 +139,6 @@
             font-family: MusiSync;
             font-size: clamp(36px, 7vw, 64px);
             line-height: 1.6;
-            overflow-wrap: anywhere;
         }
 
         #generatedString:empty {
@@ -160,7 +159,8 @@
         const oneBeatRests = ['eE', 'Ee', 'Q']
         const oneBeatTriplet = ['T']
         const oneBeatTripletWithRests = ['&#0211;', '&#0213;']
-        const barLine = '\''
+        // zero-width space after each bar line so lines only wrap between measures
+        const barLine = '\'&#8203;'
         const FourBeatRest = 'QQQQ'
         const restMeasure = FourBeatRest + barLine
 
