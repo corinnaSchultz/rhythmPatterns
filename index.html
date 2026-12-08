@@ -345,6 +345,10 @@
             playTone(time, 1760, 0.5, 'triangle')
         }
 
+        function playTick(time, isDownbeat) {
+            playTone(time, isDownbeat ? 1046 : 784, 0.35, 'sine')
+        }
+
         function addTimer(callback, time) {
             const delay = Math.max(0, (time - audioContext.currentTime) * 1000)
             playback.timers.push(setTimeout(callback, delay))
@@ -368,7 +372,12 @@
             const text = document.getElementById('generatedString').textContent
             playback = { rhythm: rhythmToClicks(text), output, timers: [] }
             document.getElementById('playButton').textContent = 'Stop'
-            schedulePass(audioContext.currentTime + 0.1)
+            const countInStart = audioContext.currentTime + 0.1
+            const secondsPerBeat = 60 / getTempo()
+            for (let beat = 0; beat < beatsPerMeasure; beat++) {
+                playTick(countInStart + beat * secondsPerBeat, beat === 0)
+            }
+            schedulePass(countInStart + beatsPerMeasure * secondsPerBeat)
         }
 
         function stopPlayback() {
