@@ -1,12 +1,257 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rhythm Patterns</title>
+    <style>
+        @font-face {
+            font-family: MusiSync;
+            src: local('MusiSync'), url(data:font/ttf;base64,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) format('truetype');
+        }
+
+        :root {
+            --accent: #3b5b92;
+            --accent-light: #e8eef8;
+            --border: #d0d5dd;
+            --text: #222;
+            --muted: #666;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f6f8;
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.4;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+        }
+
+        h1 {
+            margin: 0 0 1rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            align-items: flex-start;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .field > label,
+        fieldset legend {
+            font-weight: 600;
+        }
+
+        .hint {
+            font-weight: normal;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        input[type="number"] {
+            width: 7rem;
+            padding: 0.4rem 0.5rem;
+            font: inherit;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        fieldset {
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        fieldset label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-right: 1rem;
+            cursor: pointer;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .options button {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.15rem;
+            padding: 0.7rem 0.9rem;
+            font: inherit;
+            text-align: left;
+            color: var(--accent);
+            background: #fff;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .options button:hover,
+        .options button:focus-visible {
+            background: var(--accent-light);
+        }
+
+        .options button:active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .options button span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .options button:active span {
+            color: inherit;
+        }
+
+        #generatedString {
+            min-height: 6rem;
+            font-family: MusiSync;
+            font-size: clamp(36px, 7vw, 64px);
+            line-height: 1.6;
+        }
+
+        #generatedString:empty {
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        #generatedString:empty::before {
+            content: "Choose an option above to generate a rhythm.";
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 600px), (max-height: 500px) {
+            main {
+                padding: 0.5rem 0.5rem 1rem;
+            }
+
+            h1 {
+                margin: 0 0 0.4rem;
+                font-size: 1.1rem;
+            }
+
+            .panel {
+                padding: 0.5rem 0.75rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .controls {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.4rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .field {
+                gap: 0.15rem;
+            }
+
+            .hint {
+                display: none;
+            }
+
+            input[type="number"] {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 0.25rem 0.4rem;
+            }
+
+            fieldset.field {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0 0.5rem;
+            }
+
+            fieldset legend {
+                float: left;
+                margin-right: 0.25rem;
+            }
+
+            fieldset label {
+                margin-right: 0.5rem;
+            }
+
+            .options {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.4rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .options button {
+                align-items: center;
+                padding: 0.45rem 0.25rem;
+                font-size: 0.9rem;
+            }
+
+            .options button span {
+                display: none;
+            }
+
+            #generatedString {
+                min-height: 3rem;
+                font-size: clamp(36px, 11vw, 64px);
+                line-height: 1.5;
+            }
+        }
+
+        @media (max-height: 500px) {
+            .controls {
+                grid-template-columns: 9.5rem 9.5rem 1fr;
+            }
+
+            fieldset.field {
+                grid-column: auto;
+                align-self: end;
+            }
+
+            #generatedString {
+                font-size: clamp(28px, 9vh, 64px);
+            }
+        }
+    </style>
     <script>
         const oneBeatNotes = ['n', 'q']
         const oneBeatRests = ['eE', 'Ee', 'Q']
         const oneBeatTriplet = ['T']
         const oneBeatTripletWithRests = ['&#0211;', '&#0213;']
-        const barLine = '\''
+        // zero-width space after each bar line so lines only wrap between measures
+        const barLine = '\'&#8203;'
         const FourBeatRest = 'QQQQ'
         const restMeasure = FourBeatRest + barLine
 
@@ -104,19 +349,39 @@
 </head>
 
 <body>
+    <main>
+        <h1>Rhythm Patterns</h1>
 
+        <section class="panel controls">
+            <div class="field">
+                <label for="numberOfBeats">Number of beats</label>
+                <input id="numberOfBeats" type="number" min="1" step="1" value="4">
+            </div>
 
-    <input id="numberOfBeats" value="4"> number of beats to generate<br>
-    Insert measure of rest
-    <input type="radio" value='0' name="restMeasure" checked>none</input>
-    <input type="radio" value='1' name="restMeasure">after one</input>
-    <input type="radio" value='2' name="restMeasure">after two</input><br>
+            <div class="field">
+                <label for="probOfTriplet">Triplet frequency <span class="hint">0 = none, 1 = all (Options 3 &amp; 4)</span></label>
+                <input id="probOfTriplet" type="number" step="0.1" min="0" max="1" value="0">
+            </div>
 
-    <input id="probOfTriplet" type="number" step="0.1" min="0" max="1" value="0"> decimal between 0 and 1 to control triplet frequency (for Options 3 & 4)<br>
-    <button onClick="setBeatString(1)">Option 1</button>
-    <button onClick="setBeatString(2)">Option 2</button>
-    <button onClick="setBeatString(3)">Option 3</button>
-    <button onClick="setBeatString(4)">Option 4</button>
+            <fieldset class="field">
+                <legend>Insert measure of rest</legend>
+                <div>
+                    <label><input type="radio" value='0' name="restMeasure" checked> None</label>
+                    <label><input type="radio" value='1' name="restMeasure"> After one measure</label>
+                    <label><input type="radio" value='2' name="restMeasure"> After two measures</label>
+                </div>
+            </fieldset>
+        </section>
+
+        <section class="options">
+            <button onClick="setBeatString(1)"><strong>Option 1</strong><span>Eighth &amp; quarter notes</span></button>
+            <button onClick="setBeatString(2)"><strong>Option 2</strong><span>Adds rests</span></button>
+            <button onClick="setBeatString(3)"><strong>Option 3</strong><span>Adds triplets</span></button>
+            <button onClick="setBeatString(4)"><strong>Option 4</strong><span>Adds rests in triplets</span></button>
+        </section>
+
+        <div id="generatedString" class="panel"></div>
+    </main>
 
     <!-- 
     bar line: <span style="font-family: MusiSync; font-size: 32px">'</span><br>
@@ -147,7 +412,6 @@
 </table>
 -->
 
-    <div id="generatedString" style="font-family: MusiSync; font-size: 64px"></div>
 </body>
 
 </html>
