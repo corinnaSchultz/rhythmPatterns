@@ -358,6 +358,11 @@
             const secondsPerBeat = 60 / getTempo()
             const { clicks, lengthInBeats } = playback.rhythm
             clicks.forEach(beat => playClick(startTime + beat * secondsPerBeat))
+            if (document.getElementById('metronome').checked) {
+                for (let beat = 0; beat < lengthInBeats; beat++) {
+                    playTick(startTime + beat * secondsPerBeat, beat % beatsPerMeasure === 0)
+                }
+            }
             const endTime = startTime + lengthInBeats * secondsPerBeat
             addTimer(stopPlayback, endTime + 0.05)
         }
@@ -519,6 +524,7 @@
         <section class="panel player">
             <button id="playButton" onClick="togglePlayback()">Play</button>
             <label>Tempo <input id="tempo" type="number" min="30" max="240" step="1" value="80"> BPM</label>
+            <label><input id="metronome" type="checkbox" checked> Metronome tick</label>
         </section>
     </main>
 
