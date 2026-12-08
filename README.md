@@ -1,7 +1,7 @@
 # rhythmPatterns
 Load this html file into your browser and generate rhythmic patterns of eighth notes, quarter notes, and eighth-note triplets. No server needed.
 
-You must install the included (open source) [MusiSync font](https://www.fontspace.com/musisync-font-f3723 ) in order to see the correct visual rendering of the rhythm. 
+The page uses the included (open source) [MusiSync font](https://www.fontspace.com/musisync-font-f3723 ) file, `Musisync-KVLZ.ttf`, to render the rhythm. No font installation is needed; just keep `Musisync-KVLZ.ttf` in the same folder as `index.html`.
 
 Use the Option buttons to generate patterns of increasing complexity:
 
