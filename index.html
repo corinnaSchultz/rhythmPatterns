@@ -154,6 +154,41 @@
             color: var(--muted);
         }
 
+        .player {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 1.5rem;
+        }
+
+        .player label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+        }
+
+        .player input[type="number"] {
+            width: 4.5rem;
+        }
+
+        #playButton {
+            min-width: 6rem;
+            padding: 0.5rem 1rem;
+            font: inherit;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #playButton:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
         @media (max-width: 600px), (max-height: 500px) {
             main {
                 padding: 0.5rem 0.5rem 1rem;
@@ -284,6 +319,70 @@
             return { clicks, lengthInBeats: beat }
         }
 
+        let audioContext = null
+        let playback = null
+
+        function getTempo() {
+            const input = document.getElementById('tempo')
+            const bpm = Math.min(240, Math.max(30, parseInt(input.value) || 80))
+            input.value = bpm
+            return bpm
+        }
+
+        function playTone(time, frequency, volume, type) {
+            const oscillator = audioContext.createOscillator()
+            const gain = audioContext.createGain()
+            oscillator.type = type
+            oscillator.frequency.value = frequency
+            gain.gain.setValueAtTime(volume, time)
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04)
+            oscillator.connect(gain).connect(playback.output)
+            oscillator.start(time)
+            oscillator.stop(time + 0.05)
+        }
+
+        function playClick(time) {
+            playTone(time, 1760, 0.5, 'triangle')
+        }
+
+        function addTimer(callback, time) {
+            const delay = Math.max(0, (time - audioContext.currentTime) * 1000)
+            playback.timers.push(setTimeout(callback, delay))
+        }
+
+        function schedulePass(startTime) {
+            const secondsPerBeat = 60 / getTempo()
+            const { clicks, lengthInBeats } = playback.rhythm
+            clicks.forEach(beat => playClick(startTime + beat * secondsPerBeat))
+            const endTime = startTime + lengthInBeats * secondsPerBeat
+            addTimer(stopPlayback, endTime + 0.05)
+        }
+
+        function startPlayback() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)()
+            }
+            audioContext.resume()
+            const output = audioContext.createGain()
+            output.connect(audioContext.destination)
+            const text = document.getElementById('generatedString').textContent
+            playback = { rhythm: rhythmToClicks(text), output, timers: [] }
+            document.getElementById('playButton').textContent = 'Stop'
+            schedulePass(audioContext.currentTime + 0.1)
+        }
+
+        function stopPlayback() {
+            if (!playback) return
+            playback.timers.forEach(clearTimeout)
+            playback.output.disconnect()
+            playback = null
+            document.getElementById('playButton').textContent = 'Play'
+        }
+
+        function togglePlayback() {
+            playback ? stopPlayback() : startPlayback()
+        }
+
         function getRandomInt(max) {
             return Math.floor(Math.random() * max);
         }
@@ -407,6 +506,11 @@
         </section>
 
         <div id="generatedString" class="panel"></div>
+
+        <section class="panel player">
+            <button id="playButton" onClick="togglePlayback()">Play</button>
+            <label>Tempo <input id="tempo" type="number" min="30" max="240" step="1" value="80"> BPM</label>
+        </section>
     </main>
 
     <!-- 
